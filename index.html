@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kittyhook v1 :3 — External</title>
+<style>
+ :root{
+ --bg:#f4f8ff; --panel:#ffffff; --panel2:#0a1628; --accent:#2563eb; --accent2:#2563eb;
+ --text:#0f2440; --muted:#5b7296; --outline:#c7dbfa; --green:#16a34a; --danger:#dc2626;
+ }
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;overflow-x:hidden;
+ background-image:linear-gradient(rgba(37,99,235,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.08) 1px,transparent 1px),radial-gradient(rgba(37,99,235,.10) 1px,transparent 1px);
+ background-size:56px 56px,56px 56px,22px 22px}
+ a{color:inherit;text-decoration:none}
+ .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(900px 500px at 50% -10%, rgba(56,132,255,.20), transparent 60%),
+ radial-gradient(700px 420px at 90% 110%, rgba(56,189,248,.12), transparent 60%);}
+ .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 70px}
+ header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;margin-top:14px;
+ background:rgba(255,255,255,.94);border:1px solid #c7dbfa;border-radius:999px;position:sticky;top:12px;z-index:5}
+ .logo{font-weight:800;font-size:22px;color:var(--accent2)}
+ .logo span{color:var(--accent)}
+ nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+ nav a:hover{color:var(--text)}
+ .btn{display:inline-flex;align-items:center;gap:8px;background:#2563eb;
+ color:#ffffff;font-weight:800;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;font-size:15px;
+ transition:transform .15s ease, box-shadow .15s ease}
+ .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,126,176,.35)}
+ .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--outline)}
+ .btn.ghost:hover{box-shadow:none;border-color:var(--accent)}
+ .hero{text-align:center;padding:56px 0 30px}
+ .badge{display:inline-block;border:1px solid var(--outline);color:var(--accent2);border-radius:999px;
+ padding:6px 14px;font-size:13px;margin-bottom:18px;background:rgba(255,126,176,.08)}
+ h1{font-size:52px;line-height:1.08;letter-spacing:-.5px}
+ h1 .pink{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;
+ background-clip:text;color:transparent}
+ .hero p{max-width:640px;margin:18px auto 26px;color:var(--muted);font-size:17px;line-height:1.6}
+ .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+ .stats{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+ .stat{background:var(--panel);border:1px solid var(--outline);border-radius:16px;padding:14px 22px;min-width:150px}
+ .stat b{display:block;font-size:20px;color:var(--accent2)}
+ .stat span{font-size:12.5px;color:var(--muted)}
+
+ .ui-mock{margin:44px auto 0;max-width:860px;background:#0b0e13;border:1px solid var(--outline);
+ border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+ .ui-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--outline)}
+ .ui-top .t{font-weight:700;font-size:13px}
+ .ui-top .v{font-size:11px;color:var(--accent2)}
+ .ui-tabs{display:flex;gap:6px;padding:8px 12px 0}
+ .ui-tab{font-size:12px;padding:6px 12px;border-radius:8px 8px 0 0;color:var(--muted);cursor:pointer;border:1px solid transparent;border-bottom:none}
+ .ui-tab.active{color:var(--text);border-color:var(--outline);background:var(--panel);box-shadow:inset 0 -2px 0 var(--accent)}
+ .ui-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:var(--panel2)}
+ .ui-card{border:1px solid var(--outline);border-radius:12px;padding:12px;background:#131720;min-height:130px}
+ .ui-card h4{font-size:13px;color:var(--accent2);margin-bottom:10px}
+ .row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);padding:3px 0}
+ .switch{width:30px;height:16px;border-radius:999px;background:#1c2635;position:relative;flex:none}
+ .switch::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#8a6a7d;transition:.15s}
+ .switch.on{background:var(--accent)}
+ .switch.on::after{left:16px;background:#fff}
+ .slider{height:5px;border-radius:99px;background:#1c2635;position:relative;margin:6px 0 10px}
+ .slider i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+ .pill{display:inline-block;background:#1c2635;border:1px solid var(--outline);border-radius:8px;padding:3px 10px;font-size:12px;color:var(--text)}
+
+ section{margin-top:64px}
+ h2{font-size:32px;text-align:center;margin-bottom:8px}
+ .sub{text-align:center;color:var(--muted);margin-bottom:28px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+ .card{background:var(--panel);border:1px solid var(--outline);border-radius:18px;padding:22px}
+ .card:hover{border-color:var(--accent)}
+ .card .ico{font-size:26px;margin-bottom:10px}
+ .card h3{font-size:17px;margin-bottom:8px}
+ .card p{color:var(--muted);font-size:14px;line-height:1.55}
+
+ .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+ .plan{background:var(--panel);border:1px solid var(--outline);border-radius:20px;padding:26px;text-align:center;position:relative}
+ .plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 40px rgba(59,130,246,.22)}
+ .plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#ffffff;
+ font-size:11px;font-weight:800;border-radius:999px;padding:4px 12px}
+ .plan h3{font-size:18px;margin-bottom:6px}
+ .price{font-size:38px;font-weight:800;margin:10px 0 2px}
+ .price small{font-size:14px;color:var(--muted);font-weight:400}
+ .plan ul{list-style:none;text-align:left;margin:16px 0 20px;color:var(--muted);font-size:14px;line-height:2}
+ .plan ul b{color:var(--green)}
+ .plan .btn{width:100%;justify-content:center}
+
+ .faq details{background:var(--panel);border:1px solid var(--outline);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+ .faq summary{cursor:pointer;font-weight:700}
+ .faq p{color:var(--muted);margin-top:8px;font-size:14px;line-height:1.6}
+
+ .cta{text-align:center;background:linear-gradient(135deg,var(--panel),#3a2435);border:1px solid var(--outline);
+ border-radius:24px;padding:44px 24px}
+ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:56px;line-height:1.8}
+ footer a{color:var(--accent2)}
+ @media(max-width:640px){ h1{font-size:36px} .ui-body{grid-template-columns:1fr} nav{display:none} }
+ .card,.plan,.stat,.faq details{background:var(--panel);color:#241d2e}
+ .card p,.plan ul,.faq p,.stat span{color:#4a3f52}
+ .card h3,.plan h3,.faq summary,.stat b{color:#1d4ed8}
+ .plan .btn.ghost{color:#241d2e;border-color:#8a7a9e}
+ .plan .tag{color:#ffffff}
+ .ui-mock{background:#171310}
+ .marquee{background:#2563eb;color:#ffffff;overflow:hidden;font-size:13px;font-weight:600;padding:7px 0;white-space:nowrap}
+ .marquee-track{display:inline-block;animation:mq 24s linear infinite}
+ .marquee-track span{padding-right:48px}
+ @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div class="marquee"><div class="marquee-track"><span>Support and updates via our Discord — join at discord.gg/8WyBHHmM6g &nbsp;·&nbsp; Instant automated delivery &nbsp;·&nbsp; Our scripts do not break Roblox or Discord ToS &nbsp;·&nbsp; Support and updates via our Discord — join at discord.gg/8WyBHHmM6g &nbsp;·&nbsp; Instant automated delivery &nbsp;·&nbsp; Our scripts do not break Roblox or Discord ToS &nbsp;·&nbsp; Support and updates via our Discord — join at discord.gg/8WyBHHmM6g &nbsp;·&nbsp; Instant automated delivery &nbsp;·&nbsp; Our scripts do not break Roblox or Discord ToS &nbsp;·&nbsp; Support and updates via our Discord — join at discord.gg/8WyBHHmM6g &nbsp;·&nbsp; Instant automated delivery &nbsp;·&nbsp; Our scripts do not break Roblox or Discord ToS &nbsp;·&nbsp; </span><span>Support and updates via our Discord — join at discord.gg/8WyBHHmM6g &nbsp;·&nbsp; Instant automated delivery &nbsp;·&nbsp; Our scripts do not break Roblox or Discord ToS &nbsp;·&nbsp; Support and updates via our Discord — join at discord.gg/8WyBHHmM6g &nbsp;·&nbsp; Instant automated delivery &nbsp;·&nbsp; Our scripts do not break Roblox or Discord ToS &nbsp;·&nbsp; Support and updates via our Discord — join at discord.gg/8WyBHHmM6g &nbsp;·&nbsp; Instant automated delivery &nbsp;·&nbsp; Our scripts do not break Roblox or Discord ToS &nbsp;·&nbsp; Support and updates via our Discord — join at discord.gg/8WyBHHmM6g &nbsp;·&nbsp; Instant automated delivery &nbsp;·&nbsp; Our scripts do not break Roblox or Discord ToS &nbsp;·&nbsp; </span></div></div>
+<div class="glow"></div>
+<div class="wrap">
+ <header>
+ <div class="logo">kittyhook <span>v1 :3</span></div>
+ <nav>
+ <a href="#kittyhook">Kittyhook</a><a href="#features">External</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+ <a href="https://discord.gg/8WyBHHmM6g" target="_blank" rel="noopener">Discord</a>
+ </nav>
+ <a class="btn" href="https://discord.gg/8WyBHHmM6g" target="_blank" rel="noopener">Get Access</a>
+ </header>
+
+ <div class="hero">
+ <div class="badge"> Instant delivery · Secure checkout via SellMyAuth · screen-space external</div>
+ <h1>The external that <span class="pink">opens only in Roblox</span> :3</h1>
+ <p>kittyhook v1 external attaches only when Roblox is detected, then opens a cute lilac
+ overlay with aimbot, silent aim, triggerbot, ESP, movement sandbox, skins and configs —
+ all screen‑space based, zero memory reading.</p>
+ <div class="hero-btns">
+ <a class="btn" href="#pricing">Buy Access →</a>
+ <a class="btn ghost" href="https://discord.gg/8WyBHHmM6g" target="_blank" rel="noopener">Join the Discord</a>
+ </div>
+ <div style="margin-top:16px"><span style="display:inline-flex;align-items:center;gap:7px;background:#0f2417;border:1px solid #22c55e;color:#4ade80;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700"><span style="width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block"></span>In stock — instant delivery</span></div>
+ <div class="stats">
+ <div class="stat"><b>7 tabs</b><span>Legit · Render · Cosmetics · World · Misc · Interface · Configs</span></div>
+ <div class="stat"><b>Auto‑update</b><span>tracks every Roblox version + Discord alerts</span></div>
+ <div class="stat"><b>16 themes</b><span>incl. Femboy Pink, Christmas, Halloween &amp; more</span></div>
+ </div>
+
+ <div class="ui-mock">
+ <div class="ui-top"><span class="t">kittyhook v1 :3</span><span class="v">beta [11/11] :3</span></div>
+ <div class="ui-tabs" id="mockTabs">
+ <span class="ui-tab active" data-page="legit">Legit</span>
+ <span class="ui-tab" data-page="render">Render</span>
+ <span class="ui-tab" data-page="world">World</span>
+ <span class="ui-tab" data-page="misc">Misc</span>
+ </div>
+ <div class="ui-body" id="mockBody"></div>
+ </div>
+ </div>
+
+ <section id="kittyhook">
+ <h2>kittyhook v1 — Roblox Script </h2>
+ <p class="sub">The full in-client script (executor) — ragebot included, plus everything from the external</p>
+ <div class="grid">
+ <div class="card"><div class="ico">◆</div><h3>Ragebot</h3><p>Merged engine with direct aimed shots, per-weapon fire rates, void spam (hide/attack/shoot attempts with far‑void), HP Save, Play Health, bait styles, spinbot and underground rage.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Evasion Modes</h3><p>Random, Projectile Breaker, Translocate, Underground, Orbit, Snap and Void — each shows only its own settings when selected.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>ESP + NPCs</h3><p>Full ESP for players and NPCs/bots, gadget &amp; item ESP, sound ESP, chams, tracers and health/ammo bars.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Skins &amp; Unlock All</h3><p>Native cosmetic changer with weapon/skin/charm/finisher grids, unlock‑all skins &amp; emotes (client‑side), and custom skin names.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Cute Themes</h3><p>Sleek black & blue by default with a pulsing animated accent, 16 presets (Christmas, Halloween, seasons…) plus your own custom themes.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Auto Game Detect</h3><p>Rivals gets the full script with ragebot; other games (like Bloxstrike) automatically get the Universal build instead.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Waifu Mascot</h3><p>Your pfp as an anime waifu on the right side of the screen — she talks (typewriter + voice) on wins, losses and ragebot activation.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Everything Else</h3><p>Aimbot, silent aim, triggerbot, weapon handling (rapid fire, cooldowns, no spread/recoil), anti‑tripmines, freecam, FPS booster, music player and kill‑sound files.</p></div>
+ </div>
+ <p class="sub" style="margin-top:22px">One Discord access covers <b>both</b> the kittyhook script and the external :3</p>
+ <div style="text-align:center"><a class="btn" href="https://discord.gg/8WyBHHmM6g" target="_blank" rel="noopener">Get kittyhook in Discord</a></div>
+ </section>
+
+ <section id="features">
+ <h2>Features </h2>
+ <p class="sub">Everything in the external, in one cute lilac package</p>
+ <div class="grid">
+ <div class="card"><div class="ico">◆</div><h3>Aimbot + Silent Aim</h3><p>Screen‑space locking with FOV, smoothness and hold‑key modes, plus snap‑on‑fire silent aim.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Triggerbot + Rapid Fire</h3><p>Center‑crosshair firing with delay, rapid‑fire repeat, full‑auto hold and fire cooldown.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>ESP + Pre‑ESP Check</h3><p>Boxes with visibility check and health bar, plus gadget (tripmine) and item (ammo/health) ESP.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Rivals Skin Changer</h3><p>Unlock‑all skins &amp; emotes (client‑side) with a weapon/skin grid changer and custom themes.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Movement Cheats</h3><p>Fly, noclip, speed boost, slide boost and jump boost in the local sandbox harness, plus freecam.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Config System</h3><p>Create / overwrite / save / load / delete / refresh configs, autoload + silent load, community presets.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Music + Kill Sounds</h3><p>Built‑in music player from your files, plus custom kill sounds you drop in yourself.</p></div>
+ <div class="card"><div class="ico">◆</div><h3>Auto Version Watcher</h3><p>Detects every Roblox update, auto‑updates the pin and posts alerts straight to Discord.</p></div>
+ </div>
+ </section>
+
+ <section id="pricing">
+ <h2>Pricing </h2>
+ <p class="sub">Secure checkout through SellMyAuth — your key/access delivers instantly after payment</p>
+ <div style="text-align:center;margin-bottom:22px">
+ <button class="btn" id="prodExternal" onclick="setProduct('external')">External</button>
+ <button class="btn ghost" id="prodKitty" onclick="setProduct('kittyhook')">Kittyhook Script</button>
+ </div>
+ <div class="plans" id="plansGrid"></div>
+ </section>
+
+ <section id="faq" class="faq">
+ <h2>FAQ</h2>
+ <p class="sub">Quick answers</p>
+ <details><summary>How do I run it?</summary><p>Download the external, run it from a terminal (<code>python external.py</code>). It waits until Roblox is detected, then the UI opens automatically. It only activates while Roblox is focused.</p></details>
+ <details><summary>Does it have a ragebot?</summary><p>The Universal external build intentionally has no ragebot — it focuses on legit features (aimbot, silent, triggerbot, ESP, movement, configs, themes).</p></details>
+ <details><summary>How do payments work?</summary><p>Open a ticket / check the shop channel in our Discord — checkout and delivery are handled there, and you'll get your access right after payment.</p></details>
+ <details><summary>What happens when Roblox updates?</summary><p>The built‑in version watcher detects new Roblox versions, auto‑updates the pin, and posts an alert to the Discord webhook so you're never left behind.</p></details>
+ </section>
+
+ <section>
+ <div class="cta">
+ <h2>Ready to be a good boy? :3</h2>
+ <p class="sub" style="margin-bottom:22px">Join the Discord to grab access and hang out with us</p>
+ <a class="btn" href="https://discord.gg/8WyBHHmM6g" target="_blank" rel="noopener"> discord.gg/8WyBHHmM6g</a>
+ </div>
+ </section>
+
+ <footer>
+ kittyhook v1 :3 — external<br>
+ <a href="https://discord.gg/8WyBHHmM6g" target="_blank" rel="noopener">discord.gg/8WyBHHmM6g</a> · made with love
+ </footer>
+</div>
+
+<script>
+const pages = {
+ legit: [
+ ["Aim Assist", [["Enable Aim Assist",1],["Smoothness",0.5],["Field of View",0.2]]],
+ ["Silent Aim", [["Enable Silent Aim",1],["Field of View",1],["Draw FOV Circle",1]]],
+ ["Triggerbot", [["Enable Triggerbot",0],["Reaction Time",0.15],["Release Time",0.15]]]
+ ],
+ render: [
+ ["Player ESP", [["Bounding Boxes",1],["Health Bar",1],["Name",1]]],
+ ["Gadgets & Items", [["Gadget ESP",1],["Item ESP",1],["Pre-ESP Check",1]]]
+ ],
+ world: [
+ ["Lighting", [["Brightness",0.6],["Exposure",0.4],["Clock Time",0.5]]],
+ ["Weather", [["Enable Weather",1],["Intensity",0.35],["Volume",0.35]]]
+ ],
+ misc: [
+ ["Weapon Handling", [["Rapid Fire",1],["Full Auto",0],["No Recoil",0]]],
+ ["Movement", [["Fly",0],["Noclip",0],["Speed Boost",1]]]
+ ]
+};
+// TODO: paste your SellMyAuth product link here (checkout + instant delivery)
+const STORE_URL = "https://discord.gg/8WyBHHmM6g";
+const PRODUCTS = {
+ external: { plans: [
+ { name: "7 Days", price: "$4.99", per: "/ week", hot: false, feats: ["Full external access", "All features + themes", "Configs & community presets", "Updates during plan"] },
+ { name: "30 Days", price: "$12.99", per: "/ month", hot: true, feats: ["Everything in 7 Days", "Priority updates", "Waifu mascot + voice reacts", "Early access to new features"] },
+ { name: "Lifetime", price: "$29.99", per: "/ forever", hot: false, feats: ["Everything in 30 Days", "Lifetime updates", "Custom themes saved forever", "Supporter vibes in the server"] }
+ ]},
+ kittyhook: { plans: [
+ { name: "7 Days", price: "$7.99", per: "/ week", hot: false, feats: ["Full kittyhook script", "Ragebot + evasion modes", "ESP + NPCs, gadget & item ESP", "Updates during plan"] },
+ { name: "30 Days", price: "$19.99", per: "/ month", hot: true, feats: ["Everything in 7 Days", "Unlock-all skins & emotes", "Waifu mascot + voice reacts", "Priority updates"] },
+ { name: "Lifetime", price: "$44.99", per: "/ forever", hot: false, feats: ["Everything in 30 Days", "Lifetime updates", "Custom themes forever", "Supporter vibes in the server"] }
+ ]}
+};
+function setProduct(key){
+ const grid = document.getElementById('plansGrid');
+ grid.innerHTML = PRODUCTS[key].plans.map(p => `
+ <div class="plan ${p.hot ? 'hot' : ''}">
+ ${p.hot ? '<div class="tag">MOST POPULAR :3</div>' : ''}
+ <h3>${p.name}</h3>
+ <div class="price">${p.price} <small>${p.per}</small></div>
+ <ul>${p.feats.map(f => '<li><b>✓</b> ' + f + '</li>').join('')}</ul>
+ <a class="btn ${p.hot ? '' : 'ghost'}" href="' + STORE_URL + '" target="_blank" rel="noopener">Buy Now</a>
+ </div>`).join('');
+ document.getElementById('prodExternal').className = 'btn' + (key === 'external' ? '' : ' ghost');
+ document.getElementById('prodKitty').className = 'btn' + (key === 'kittyhook' ? '' : ' ghost');
+}
+setProduct('external');
+const body = document.getElementById('mockBody');
+function renderPage(name){
+ body.innerHTML = pages[name].map(([title, rows]) => `
+ <div class="ui-card"><h4>${title}</h4>
+ ${rows.map(([label, v]) => `
+ <div class="row"><span>${label}</span><span class="switch ${v>0.11?'on':''}"></span></div>
+ ${v>0.11 && v<1 ? `<div class="slider"><i style="width:${Math.round(v*100)}%"></i></div>` : ''}
+ `).join('')}
+ </div>`).join('');
+}
+document.querySelectorAll('#mockTabs .ui-tab').forEach(t => {
+ t.addEventListener('click', () => {
+ document.querySelectorAll('#mockTabs .ui-tab').forEach(x => x.classList.remove('active'));
+ t.classList.add('active');
+ renderPage(t.dataset.page);
+ });
+});
+renderPage('legit');
+</script>
+</body>
+</html>
